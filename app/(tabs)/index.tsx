@@ -1,7 +1,6 @@
-
-import React from 'react';
-import { View, Text, FlatList, ActivityIndicator, TouchableOpacity, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
+import React from 'react';
+import { ActivityIndicator, FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useFetch } from '../../hooks/useFetch';
 import { Post } from '../../types';
 
@@ -26,8 +25,10 @@ export default function HomeScreen() {
   }
 
   const handlePress = (postId: number) => {
-
-    // router.push(`/details/${postId}`);
+    router.push({
+      pathname: '/details/[id]',
+      params: { id: String(postId) },
+    });
   };
 
   const renderItem = ({ item }: { item: Post }) => (
@@ -42,6 +43,7 @@ export default function HomeScreen() {
 
   return (
     <View style={styles.container}>
+      
       <FlatList
         data={data}
         keyExtractor={(item) => item.id.toString()}

@@ -3,21 +3,28 @@ import React from 'react';
 
 export default function RootLayout() {
   return (
-    <Stack>
+    <Stack
+      screenOptions={{
+        headerStyle: { backgroundColor: '#007AFF' },
+        headerTintColor: '#fff',
+      }}>
       <Stack.Screen 
-        name="index" 
+        name="(tabs)" 
         options={{ 
           title: 'Home',
-          headerStyle: { backgroundColor: '#007AFF' },
-          headerTintColor: '#fff',
         }} 
       />
       <Stack.Screen 
         name="details/[id]" 
         options={{ 
           title: 'Post Details',
-          headerStyle: { backgroundColor: '#007AFF' },
-          headerTintColor: '#fff',
+        }} 
+      />
+      <Stack.Screen
+        name="modal"
+        options={{
+          presentation: 'modal',
+          title: 'Modal',
         }} 
       />
     </Stack>
